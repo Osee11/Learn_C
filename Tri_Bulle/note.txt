@@ -1,0 +1,3 @@
+Ici j'ai eu beaucoup de mal a comprendre le concept de ce chapitre de TriFusion,je ne sais pas comment je me suis 
+pris pour que ce dossier ait pour nom Tri_Bulle alors que j'ai parle de TriFusion 
+Peut etre j'ai saute chapitre Tri_Bulle

@@ -1,0 +1,31 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main() {
+    char input[256];
+    char *argv[64];  // Tableau de pointeurs
+    int argc = 0;
+    
+    printf("Entrez votre commande: ");
+    fgets(input, sizeof(input), stdin);
+    
+    // Supprimer le '\n' final
+    input[strcspn(input, "\n")] = '\0';
+    
+    // Parser avec strtok
+    char *token = strtok(input, " ");
+    while (token != NULL && argc < 63) {
+        argv[argc++] = token;
+        token = strtok(NULL, " ");
+    }
+    argv[argc] = NULL;  // Terminer par NULL (comme argv)
+    
+    // Afficher les résultats
+    printf("argc = %d\n", argc);
+    for (int i = 0; i < argc; i++) {
+        printf("argv[%d] = %s\n", i, argv[i]);
+    }
+    
+    return 0;
+}

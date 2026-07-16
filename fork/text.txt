@@ -1,0 +1,6 @@
+/*
+WIFEXITED(status)    // le fils a terminé normalement ?
+WEXITSTATUS(status)  // si oui, quel code de sortie ?
+WIFSIGNALED(status)  // le fils a été tué par un signal ?
+WTERMSIG(status)     // si oui, quel signal ?
+*/

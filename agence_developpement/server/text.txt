@@ -1,0 +1,114 @@
+/*// Utilisation
+char *priorites[] = {"HAUTE", "MOYENNE", "BASSE"};
+valider_choix(priorite_saisie, priorites, 3);*/
+
+/*
+titre|assigne|priorite|statut|date_ajout
+FixerBug|Osee|HAUTE|EN_COURS|07/06/2026 14:30
+PageLogin|Alex|MOYENNE|TODO|07/06/2026 15:00
+*/
+
+/*
+→ CONNEXION doit être la première commande obligatoire
+   avant toute autre action
+→ Un développeur ne voit que SES tâches avec LISTER
+→ Seul le chef peut AJOUTER, SUPPRIMER, LISTER_TOUT
+→ N'importe qui peut changer le STATUT de ses propres tâches
+*/
+
+/*
+CONNEXION  <nom>              → s'identifier au démarrage
+AJOUTER    <titre> <assigné> <priorité>  → chef seulement
+LISTER                        → ses propres tâches
+LISTER_TOUT                   → toutes les tâches (chef seulement)
+STATUT     <titre> <nouveau_statut>  → mettre à jour
+SUPPRIMER  <titre>            → chef seulement
+exit
+*/
+
+____________________v1________________________
+} else {
+            // 1. On trouve le successeur
+            Tache *mini = minimum(racine->droite);
+            
+            // 2. ASTUCE : On copie TOUS les champs d'un coup (sauf les pointeurs de l'arbre)
+            // On sauvegarde temporairement les pointeurs gauche et droite de la racine actuelle
+            Tache *temp_gauche = racine->gauche;
+            Tache *temp_droite = racine->droite;
+            
+            // On écrase le contenu du nœud actuel par celui du minimum
+            *racine = *mini; 
+            
+            // On restaure les connexions d'origine de notre nœud
+            racine->gauche = temp_gauche;
+            racine->droite = temp_droite;
+
+            // 3. On supprime le nœud minimum physique qui est maintenant en double à droite
+            racine->droite = supprimer_tache(racine->droite, mini->titre);
+            return racine;
+        }
+
+______________________v2______________________________________________
+// On ajoute un paramètre 'taille_max' pour savoir jusqu'où on peut écrire sans déborder
+void lister_tout(Tache *racine, char *reponse, size_t taille_max) {
+    if (racine == NULL) return;
+
+    // 1. Parcours à gauche
+    lister_tout(racine->gauche, reponse, taille_max);
+
+    // 2. Traitement du nœud actuel (On écrit À LA SUITE du texte existant)
+    size_t longueur_actuelle = strlen(reponse);
+    
+    // On avance le pointeur 'reponse' à la fin du texte actuel, 
+    // et on réduit la taille disponible restante
+    snprintf(reponse + longueur_actuelle, taille_max - longueur_actuelle, 
+             "%s %s %s %s %s\n", // Ajout d'un \n pour aller à la ligne entre chaque tâche
+             racine->titre, racine->assigne, racine->priorite, racine->statut, racine->date_ajout);
+
+    // 3. Parcours à droite
+    lister_tout(racine->droite, reponse, taille_max);
+}
+
+void lister(Tache *racine, char *nom_dev, char *reponse, size_t taille_max) {
+    if (racine == NULL) return;
+
+    // 1. Parcours à gauche
+    lister(racine->gauche, nom_dev, reponse, taille_max);
+
+    // 2. Traitement du nœud actuel avec filtre
+    if (strcmp(nom_dev, racine->assigne) == 0) {
+        size_t longueur_actuelle = strlen(reponse);
+        snprintf(reponse + longueur_actuelle, taille_max - longueur_actuelle, 
+                 "%s %s %s %s %s\n", 
+                 racine->titre, racine->assigne, racine->priorite, racine->statut, racine->date_ajout);
+    }
+
+    // 3. Parcours à droite
+    lister(racine->droite, nom_dev, reponse, taille_max);
+}
+
+/*char buffer[BUFFER_SIZE];
+    memset(buffer,0,sizeof(buffer));
+    snprintf(buffer,sizeof(buffer),"Bienvenue dans votre espace de travail\nVeuillez vous authentifier");
+    if(send(client_fd,buffer,strlen(buffer),0) < 0){
+        printf("Client %d injoignable",client_fd);
+        continue;
+    }
+    memset(buffer,0,sizeof(buffer));
+    if(recv(client_fd,buffer,BUFFER_SIZE,0) < 0){
+        printf("Client %d injoignable",client_fd);
+        continue;
+    }*/
+    /*ArgTh *argument = creer_arg(buffer);
+    if(argument == NULL)return -1;
+    argument->client_fd = client_fd;
+    if(strncmp(buffer,"Osee",4) == 0){
+        argument->est_chef = 1;
+    }
+    memset(buffer,0,sizeof(buffer));
+    snprintf(buffer,BUFFER_SIZE,"[%s]:Authentification reussi",argument->nom);
+    if(send(client_fd,buffer,strlen(buffer),0) < 0){
+        free(argument);
+        printf("Client %d injoignable",client_fd);
+        continue;
+    }*/

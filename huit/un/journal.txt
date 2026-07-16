@@ -1,0 +1,6 @@
+[2026-01-30 19:48:51] Début du programme
+[2026-01-30 19:48:51] Tâche effectuée
+[2026-01-30 19:48:51] Fin du programme
+[2026-01-30 19:49:00] Début du programme
+[2026-01-30 19:49:00] Tâche effectuée
+[2026-01-30 19:49:00] Fin du programme

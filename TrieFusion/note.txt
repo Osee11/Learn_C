@@ -1,0 +1,5 @@
+Ici c'est le second essai,c'est normalement ici que je devrais faire TriFusion et non le dossier 
+Vingt-Tri_Bulle
+ici m j'ai essayer de faire tout moi meme bien evidemment la logique est la juste que j'ai fait une petite erreur sur plusieurs lignes
+Au fait j'ai utiliser tab[i] et tab[j] au lieu de temp1[i] et temp2[j] (des tableaux temporaire allouee par malloc
+qui devrait me servir a copier les trucs dans le grand tableau tab[])

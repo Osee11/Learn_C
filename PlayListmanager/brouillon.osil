@@ -1,0 +1,107 @@
+// ============================================================
+// FONCTIONS COMPLÉMENTAIRES POUR LA LECTURE & FICHIERS
+// ============================================================
+
+/**
+ * Sauvegarder la playlist dans un fichier CSV ou texte
+ */
+int sauvegarder_playlist(Playlist *p, const char *nom_fichier) {
+    // À COMPLÉTER
+    return 0;
+}
+
+/**
+ * Charger une playlist depuis un fichier CSV ou texte
+ */
+int charger_playlist(Playlist *p, const char *nom_fichier) {
+    // À COMPLÉTER
+    return 0;
+}
+
+/**
+ * Mélanger aléatoirement la playlist (shuffle)
+ */
+void shuffle_playlist(Playlist *p) {
+    // À COMPLÉTER
+}
+
+/**
+ * Passer à la chanson suivante
+ */
+Chanson* chanson_suivante(Chanson *actuelle) {
+    // À COMPLÉTER
+    return NULL;
+}
+
+/**
+ * Passer à la chanson précédente (utile pour la navigation)
+ */
+Chanson* chanson_precedente(Playlist *p, Chanson *actuelle) {
+    // À COMPLÉTER
+    return NULL;
+}
+
+/**
+ * Aller directement à une position dans la playlist
+ */
+Chanson* aller_a_position(Playlist *p, int position) {
+    // À COMPLÉTER
+    return NULL;
+}
+
+/**
+ * Jouer une chanson (simulée)
+ */
+void jouer_chanson(Chanson *c) {
+    // À COMPLÉTER
+}
+
+/**
+ * Mettre la lecture en pause
+ */
+void pause_chanson(void) {
+    // À COMPLÉTER
+}
+
+/**
+ * Arrêter la lecture
+ */
+void arreter_lecture(void) {
+    // À COMPLÉTER
+}
+
+/**
+ * Activer ou désactiver la lecture en boucle
+ */
+void activer_lecture_en_boucle(int actif) {
+    // À COMPLÉTER
+}
+
+/**
+ * Retourne la chanson actuellement jouée
+ */
+Chanson* chanson_actuelle(Playlist *p) {
+    // À COMPLÉTER
+    return NULL;
+}
+
+/**
+ * Définit la chanson courante
+ */
+void definir_chanson_actuelle(Playlist *p, Chanson *c) {
+    // À COMPLÉTER
+}
+
+/**
+ * Affiche la chanson en cours
+ */
+void afficher_chanson_en_cours(Chanson *c) {
+    // À COMPLÉTER
+}
+
+/**
+ * Attendre la durée d'une chanson (simulation)
+ */
+void attendre_duree(int secondes) {
+    // À COMPLÉTER
+}

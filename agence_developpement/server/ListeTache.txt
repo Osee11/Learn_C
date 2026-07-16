@@ -1,0 +1,4 @@
+fixUI|camille|HAUTE|TODO|24/06/2026 22:16
+fixbugBackend|camille|HAUTE|TERMINER|24/06/2026 21:47
+fixmainSoft|Osee|BASSE|TODO|24/06/2026 22:17
+reglerDashboard|juian|MOYENNE|TERMINER|25/06/2026 00:10

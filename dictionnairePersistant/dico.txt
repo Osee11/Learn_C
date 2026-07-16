@@ -1,0 +1,8 @@
+arbre|Plante avec un tronc et des branches
+
+chat|Animal domestique qui miaule
+
+voiture|Véhicule à 4 roues
+
+zebre|Animal rayé noir et blanc
+
