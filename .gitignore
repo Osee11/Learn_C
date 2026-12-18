@@ -1,1 +1,35 @@
+# 1. Tout ignorer par défaut (exécutables sans extension inclus)
+*
+
+# 2. Garder les dossiers et les fichiers à extension
+!*/
+!*.*
+!Makefile
+!makefile
+!README
+!LICENSE
+
+# 3. Ré-ignorer les artefacts de build (doit venir APRÈS les "!")
 *.o
+*.obj
+*.a
+*.so
+*.lst
+*.map
+*.bin
+*.img
+*.iso
+*.elf
+*.flp
+*.sys
+*.exe
+*.out
+core
+*.core
+
+# 4. Éditeur
+.vscode/
+*.swp
+*~
+.DS_Store
+mysh/

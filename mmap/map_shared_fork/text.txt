@@ -1,0 +1,96 @@
+**`mmap` — mapper la mémoire**
+
+---
+
+**Le paradigme**
+
+Normalement pour lire un fichier :
+```
+disque → kernel buffer → read() → ton buffer → ton code
+```
+
+Avec `mmap` :
+```
+disque → directement dans ton espace d'adressage
+```
+
+Le fichier apparaît comme un tableau en mémoire — tu accèdes aux données avec un pointeur, sans `read/write`. Le kernel gère les allers-retours disque/mémoire automatiquement.
+
+---
+
+**Sous le capot**
+
+`mmap` demande au kernel de réserver une zone dans ton espace virtuel et de la connecter à une source — un fichier, ou juste de la RAM anonyme.
+
+Quand tu accèdes à une adresse dans cette zone :
+- Si la page est déjà en RAM → accès direct
+- Si elle n'y est pas → **page fault** → kernel charge la page depuis le disque → ton accès continue
+
+Tout ça transparent pour toi.
+
+---
+
+**La fonction**
+
+```c
+#include <sys/mman.h>
+
+void *mmap(void *addr,    // adresse souhaitée (NULL = kernel choisit)
+           size_t length, // taille à mapper
+           int prot,      // protection : PROT_READ, PROT_WRITE, PROT_EXEC
+           int flags,     // MAP_SHARED, MAP_PRIVATE, MAP_ANONYMOUS
+           int fd,        // fichier à mapper (-1 si anonyme)
+           off_t offset); // offset dans le fichier
+```
+
+Retourne un pointeur vers la zone mappée, ou `MAP_FAILED` en cas d'erreur.
+
+---
+
+**Les flags importants**
+
+```
+MAP_SHARED    → modifications visibles par autres processus / écrites sur disque
+MAP_PRIVATE   → copie privée, modifications non partagées (copy-on-write)
+MAP_ANONYMOUS → pas de fichier, juste de la RAM (fd = -1)
+```
+
+---
+
+**Deux usages principaux**
+
+**1 — Lire un fichier comme un tableau :**
+```c
+int fd = open("fichier.txt", O_RDONLY);
+struct stat st;
+fstat(fd, &st);
+char *data = mmap(NULL, st.st_size, PROT_READ, MAP_PRIVATE, fd, 0);
+// data[0], data[1]... accès direct
+munmap(data, st.st_size);
+```
+
+**2 — Mémoire partagée entre processus :**
+```c
+// Avant fork()
+int *shared = mmap(NULL, sizeof(int),
+                   PROT_READ | PROT_WRITE,
+                   MAP_SHARED | MAP_ANONYMOUS,
+                   -1, 0);
+// Père et fils voient la même zone
+```
+
+---
+
+**Pourquoi c'est important pour l'OS**
+
+Quand Linux charge un exécutable, il utilise `mmap` — le code du programme est mappé en mémoire, pas copié. Deux instances du même programme partagent les mêmes pages de code en RAM. C'est pour ça que lancer 10 fois `ls` ne consomme pas 10× la mémoire de `ls`.
+
+---
+
+**Exercice — deux parties**
+
+**Partie 1 :** Ouvre un fichier texte quelconque, mappe-le avec `mmap`, et affiche son contenu caractère par caractère via le pointeur — sans `read`.
+
+**Partie 2 :** Crée une zone `MAP_SHARED | MAP_ANONYMOUS` avant un `fork()`. Le fils écrit un entier dedans, le père le lit après `wait()`. Prouve que la mémoire est partagée.
+
+Lance-toi.

@@ -7,6 +7,20 @@
 gcc main.c -o m
 ./m
 */
+/*
+Voici le rôle et l'utilisation de chacune de ces fonctions de la bibliothèque <time.h> en C. Elles permettent toutes de manipuler le temps, mais travaillent avec deux formats principaux :
+
+Le temps brut (time_t) : Un grand nombre entier représentant le nombre de secondes écoulées depuis le 1er janvier 1970 (le Timestamp Unix).
+
+Le temps décomposé (struct tm) : Une structure contenant des champs séparés pour l'année, le mois, le jour, l'heure, la minute, etc.
+
+difftime : Calculer la différence entre deux instants
+Rôle : Elle calcule la différence exacte entre deux repères temporels time_t (time_end - time_start).
+
+Particularité : Elle renvoie toujours le résultat sous forme de nombre à virgule (double), exprimé en secondes.
+
+Utilisation : Parfaite pour mesurer la durée d'exécution d'un bloc de code, d'un traitement lourd, ou pour calculer l'âge d'un événement (ex: "Le jeton de session a été généré il y a X secondes").
+*/
 int main(){
     time_t debut = time(NULL);
 

@@ -19,6 +19,14 @@ struct tm {
 gcc main.c -o m
 ./m
 */
+/*
+localtime : Convertir le temps brut en heure locale décomposée
+Rôle : Elle fait exactement l'inverse de mktime. Elle prend un temps brut time_t (souvent obtenu via la fonction time) et le décompose dans une structure struct tm (heures, minutes, secondes, jour, mois...), en appliquant le fuseau horaire de votre machine et le passage à l'heure d'été/hiver si nécessaire.
+
+Attention : Tout comme gmtime, elle renvoie un pointeur vers une zone mémoire statique partagée. Si vous l'appelez deux fois de suite, le deuxième appel écrasera les données du premier. Si vous devez conserver les données, il faut copier le contenu de la structure.
+
+Utilisation : Indispensable lorsque vous voulez extraire un élément précis de l'heure actuelle de votre machine (par exemple, afficher uniquement la minute actuelle : structure_temps->tm_min).
+*/
 int main(){
     time_t t = time(NULL);
     struct tm *lcl = localtime(&t);

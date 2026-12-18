@@ -13,7 +13,20 @@ universelles (serveurs, logs internationaux, astronomie)
 gcc main.c -o m
 ./m
 */
+/*
+Voici le rôle et l'utilisation de chacune de ces fonctions de la bibliothèque <time.h> en C. Elles permettent toutes de manipuler le temps, mais travaillent avec deux formats principaux :
 
+Le temps brut (time_t) : Un grand nombre entier représentant le nombre de secondes écoulées depuis le 1er janvier 1970 (le Timestamp Unix).
+
+Le temps décomposé (struct tm) : Une structure contenant des champs séparés pour l'année, le mois, le jour, l'heure, la minute, etc.
+
+gmtime : Convertir le temps brut en heure UTC (Greenwich)
+Rôle : Elle prend un time_t et le décompose dans une structure struct tm, mais en utilisant le fuseau horaire de référence mondiale : l'heure UTC (Temps universel coordonné / heure de Greenwich), sans tenir compte du fuseau horaire local de votre machine.
+
+Attention : Elle renvoie un pointeur vers une structure statique interne. Si vous rappelez la fonction, les anciennes données seront écrasées.
+
+Utilisation : Très importante lorsque vous développez une application réseau ou un site web où des serveurs situés dans des pays différents doivent enregistrer ou comparer des dates de manière synchronisée, sans biais lié au fuseau horaire local.
+*/
 int main() {
     time_t maintenant = time(NULL);
     

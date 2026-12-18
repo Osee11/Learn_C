@@ -19,6 +19,22 @@ time_t mktime(struct tm *timeptr);
 gcc main.c -o m
 ./m
 */
+
+/*
+gemini...
+Voici le rôle et l'utilisation de chacune de ces fonctions de la bibliothèque <time.h> en C. Elles permettent toutes de manipuler le temps, mais travaillent avec deux formats principaux :
+
+Le temps brut (time_t) : Un grand nombre entier représentant le nombre de secondes écoulées depuis le 1er janvier 1970 (le Timestamp Unix).
+
+Le temps décomposé (struct tm) : Une structure contenant des champs séparés pour l'année, le mois, le jour, l'heure, la minute, etc.
+
+1. mktime : Convertir une structure vers le temps brut
+Rôle : Elle prend une structure struct tm (temps décomposé) et la convertit en un time_t (nombre de secondes). Elle exprime ce temps selon le fuseau horaire local de votre machine.
+
+Le "super-pouvoir" : Elle ajuste automatiquement les valeurs hors normes. Si vous lui passez un "32 janvier", elle le corrigera automatiquement en "1er février" et mettra à jour le reste de la structure. Elle remplit aussi automatiquement le jour de la semaine (tm_wday).
+
+Utilisation : Utile quand vous demandez une date à un utilisateur (jour, mois, année) et que vous voulez calculer une date future ou stocker cette valeur sous forme de timestamp.
+*/
 #include <stdio.h>
 #include <time.h>
 #include <string.h>
